@@ -1,28 +1,49 @@
-# My Portfolio 🚀
+# Portfolio
 
-Hey there, I’m Patrik, coding with style 💻🔥,  
-Building up projects, stayin’ agile 🛠️💪,  
-Next.js on deck ⛵, with React on the go ⚡,  
-Tailwind's my sidekick 🌬️, making it flow 🌊.
+Personal portfolio website showcasing my software engineering
+projects, technical skills, education, and experience.
 
-Typed in TypeScript, strict but it’s clean 🧼👨‍💻,  
-CLI in Go 🚀, a dev’s best dream 🌙💭,  
-MC server forms, signin’ with ease 📝🎮,  
-Partnership requests? Just hit **submit**, please! 📨✅
+**Live website:** https://www.patrikbajzik.sk/
 
-Debuggin’ my bugs 🐛 like a late-night boss 👑🌙,  
-A line in the console 📟, I'm never at loss 📈.  
-Frontend finesse 🎨, backend’s a breeze 🌬️,  
-I make REST APIs like spreading some cheese 🧀😎.
+## Technology Stack
 
-From WebStorm to Git 🌀🔧, my tools are prime ⚙️🏆,  
-Code and commit, I’m in my zone, full-time 🕒💼.  
-But hit me up 📞, we’ll collab in the end 🎤,  
-On LinkedIn or GitHub—let’s code, my friend! 🤝💻
+- React 19
+- TypeScript 6
+- Vite 8
+- Tailwind CSS 4
+- ESLint 10
+- Vercel Analytics
 
----
+## Getting Started
 
-Even though I like poems 🖋️, I'm not that poetic 🎭,  
-This rhyme's AI-made—props to ChatGPT, synthetic! 🤖💡  
-This all I wrote surely is true 🧐,  
-Who's gonna care in MC Drive-through? 🍔🚗🎧
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Development
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview the production build |
+
+## Deployment
+
+The website is deployed on Vercel.
+
+## Author
+
+Patrik Bajzík
+
+- [GitHub](https://github.com/patrik-bajzik)
+- [Website](https://www.patrikbajzik.sk/)
