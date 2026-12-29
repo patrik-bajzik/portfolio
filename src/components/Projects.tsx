@@ -141,7 +141,7 @@ export function Projects() {
         <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''}`}>
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-soft">{t('projects.label')}</span>
-            <span className="h-px flex-1 bg-gradient-to-r from-border to-transparent"/>
+            <span className="h-px flex-1 bg-linear-to-r from-border to-transparent"/>
           </div>
 
           <div className="mt-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -161,7 +161,7 @@ export function Projects() {
                 className="card-glow group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-surface/40 transition-all duration-500 hover:border-border-strong hover:bg-surface-hover"
               >
                 {/* Visual */}
-                <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-bg-elevated">
+                <div className="relative aspect-video overflow-hidden border-b border-border bg-bg-elevated">
                   {p.image ? (
                     <div
                       className="absolute inset-0 bg-center bg-cover"
@@ -169,12 +169,12 @@ export function Projects() {
                     />
                   ) : (
                     <>
-                      <div className={`absolute inset-0 bg-gradient-to-br ${p.gradient}`}/>
+                      <div className={`absolute inset-0 bg-linear-to-br ${p.gradient}`}/>
                       <Pattern kind={p.pattern}/>
                     </>
                   )}
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-bg-elevated/80 via-transparent to-transparent"/>
+                    className="absolute inset-0 bg-linear-to-t from-bg-elevated/80 via-transparent to-transparent"/>
 
                   <div className="absolute left-5 top-5 flex items-center gap-2">
                     <span

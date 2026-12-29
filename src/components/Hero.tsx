@@ -84,7 +84,7 @@ export function Hero() {
 
           {/* Stats strip */}
           <div
-            className="animate-fade-up mt-20 grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-white/[0.02] sm:grid-cols-4"
+            className="animate-fade-up mt-20 grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-white/2 sm:grid-cols-4"
             style={{animationDelay: '0.35s', opacity: 0}}
           >
             {statKeys.map((s) => (

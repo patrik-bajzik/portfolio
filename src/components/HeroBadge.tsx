@@ -9,7 +9,7 @@ export function HeroBadge() {
       <div className="group relative inline-flex items-center">
         {/* Outer glow ring */}
         <div
-          className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-accent/30 via-accent-cyan/20 to-accent/30 opacity-60 blur-md transition-opacity duration-500 group-hover:opacity-100"/>
+          className="pointer-events-none absolute -inset-1 rounded-full bg-linear-to-r from-accent/30 via-accent-cyan/20 to-accent/30 opacity-60 blur-md transition-opacity duration-500 group-hover:opacity-100"/>
 
         {/* Badge body */}
         <div
@@ -17,12 +17,12 @@ export function HeroBadge() {
           {/* Animated sheen sweep */}
           <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
             <span
-              className="absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-[var(--badge-shimmer)] to-transparent opacity-40 animate-badge-sheen"/>
+              className="absolute inset-y-0 -left-1/2 w-1/2 bg-linear-to-r from-transparent via-(--badge-shimmer) to-transparent opacity-40 animate-badge-sheen"/>
             </span>
 
           {/* Icon chip */}
           <span
-            className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-accent/20 to-accent-cyan/10 ring-1 ring-inset ring-white/10"
+            className="relative flex h-6 w-6 items-center justify-center rounded-full bg-linear-to-br from-accent/20 to-accent-cyan/10 ring-1 ring-inset ring-white/10"
           >
               <IoSparklesSharp size={12} className="text-accent-soft"/>
             </span>

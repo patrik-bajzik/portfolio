@@ -53,7 +53,7 @@ export function Technologies() {
           <div className="flex items-center gap-3">
                         <span
                           className="text-xs font-mono uppercase tracking-[0.2em] text-accent-soft">{t('tech.label')}</span>
-            <span className="h-px flex-1 bg-gradient-to-r from-border to-transparent"/>
+            <span className="h-px flex-1 bg-linear-to-r from-border to-transparent"/>
           </div>
 
           <h2
@@ -74,14 +74,14 @@ export function Technologies() {
                   style={{transitionDelay: `${i * 20}ms`}}
                 >
                   <div
-                    className={`pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-gradient-to-br ${tech.tint} opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100`}/>
+                    className={`pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-linear-to-br ${tech.tint} opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100`}/>
                   <div className="relative">
                     <div
                       className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-bg-elevated/60 font-mono text-sm font-semibold text-content transition-colors group-hover:text-content-strong">
                       <Glyph className="flex justify-center items-center w-1/2 h-auto"/>
                     </div>
                     <h3 className="mt-5 text-sm font-medium text-content-strong xss:text-base">{tech.name}</h3>
-                    <p className="mt-1.5 text-xs hyphens-auto break-words leading-relaxed text-content-faint xss:text-sm">{t(tech.descKey)}</p>
+                    <p className="mt-1.5 text-xs hyphens-auto wrap-break-word leading-relaxed text-content-faint xss:text-sm">{t(tech.descKey)}</p>
                   </div>
                 </div>
               );

@@ -21,7 +21,7 @@ export function About() {
         <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''}`}>
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-soft">{t('about.label')}</span>
-            <span className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
+            <span className="h-px flex-1 bg-linear-to-r from-border to-transparent" />
           </div>
 
           <div className="mt-10 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
@@ -45,7 +45,7 @@ export function About() {
                   className="card-glow group relative overflow-hidden rounded-2xl border border-border bg-surface/40 p-6 transition-all duration-300 hover:border-border-strong hover:bg-surface-hover"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-gradient-to-br from-white/5 to-transparent text-accent-soft transition-colors group-hover:text-content-strong">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-linear-to-br from-white/5 to-transparent text-accent-soft transition-colors group-hover:text-content-strong">
                       <p.icon size={20} />
                     </div>
                     <div>

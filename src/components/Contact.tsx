@@ -28,7 +28,7 @@ export function Contact() {
         <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''}`}>
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-soft">{t('contact.label')}</span>
-            <span className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
+            <span className="h-px flex-1 bg-linear-to-r from-border to-transparent" />
           </div>
 
           <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-surface/40">
@@ -58,7 +58,7 @@ export function Contact() {
               </div>
 
               {/* Right: channels */}
-              <div className="relative grid grid-cols-1 gap-px border-t border-border bg-white/[0.02] sm:grid-cols-2 lg:border-l lg:border-t-0">
+              <div className="relative grid grid-cols-1 gap-px border-t border-border bg-white/2 sm:grid-cols-2 lg:border-l lg:border-t-0">
                 {channels.map((c) => (
                   <a
                     key={c.labelKey}
