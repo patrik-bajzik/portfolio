@@ -66,6 +66,7 @@ export const translations = {
     'projects.demo': 'Živé demo',
     'projects.status.active': 'Pracujem',
     'projects.status.completed': 'Dokončené',
+    'projects.status.archived' : 'Archivované',
 
     // Contact
     'contact.label': '04 — Kontakt',
@@ -147,6 +148,7 @@ export const translations = {
     'projects.demo': 'Live demo',
     'projects.status.active': 'Working',
     'projects.status.completed': 'Completed',
+    'projects.status.archived': 'Archived',
 
     // Contact
     'contact.label': '04 — Contact',

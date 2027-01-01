@@ -1,10 +1,10 @@
 import {useReveal} from '../hooks/useReveal';
-import {useI18n} from "../hooks/useI18n.ts";
+import {useI18n} from '../hooks/useI18n.ts';
 import type {TranslationKey} from '../i18n/translations';
-import {GoArrowUpRight} from "react-icons/go";
-import {FaGithub} from "react-icons/fa";
+import {GoArchive, GoArrowUpRight} from 'react-icons/go';
+import {FaGithub} from 'react-icons/fa';
 
-type ProjectStatus = 'active' | 'completed';
+type ProjectStatus = 'active' | 'completed' | 'archived';
 
 type Project = {
   title: string;
@@ -17,6 +17,27 @@ type Project = {
   github?: string;
   demo?: string;
   status?: ProjectStatus;
+};
+
+const PROJECT_STATUS_CONFIG: Record<ProjectStatus, {
+  labelKey: TranslationKey;
+  className: string;
+}> = {
+  active: {
+    labelKey: 'projects.status.active',
+    className:
+      'border border-amber-400/40 bg-amber-500/15 text-amber-600 dark:text-amber-300',
+  },
+  completed: {
+    labelKey: 'projects.status.completed',
+    className:
+      'border border-border-strong bg-surface/80 text-content',
+  },
+  archived: {
+    labelKey: 'projects.status.archived',
+    className:
+      'border border-dashed border-zinc-400/60 bg-zinc-500/10 text-zinc-600 dark:border-zinc-500/50 dark:text-zinc-400',
+  },
 };
 
 const projects: Project[] = [
@@ -49,8 +70,7 @@ const projects: Project[] = [
     gradient: 'from-emerald-500/15 via-transparent to-teal-500/10',
     pattern: 'lines',
     // TODO: change image: '/images/todo-list-mern-cover.png',
-    github: 'https://github.com/patrik-bajzik/todo-list',
-    demo: 'https://todo-mern-pb.vercel.app/',
+    github: 'https://github.com/patrik-bajzik-learning/roadmap-todo-list',
     status: 'completed',
   },
   {
@@ -60,8 +80,8 @@ const projects: Project[] = [
     year: '2025',
     gradient: 'from-violet-500/15 via-transparent to-fuchsia-500/10',
     pattern: 'dots',
-    github: 'https://github.com/patrik-bajzik/roadmap-backend',
-    status: 'completed',
+    github: 'https://github.com/patrik-bajzik-learning/roadmap-backend-monorepo-legacy',
+    status: 'archived',
   },
 ];
 
@@ -77,25 +97,30 @@ function Pattern({kind}: { kind: string }) {
         }}
       />
     );
+
   if (kind === 'dots')
     return (
       <div
         className="absolute inset-0 opacity-40"
         style={{
-          backgroundImage: 'radial-gradient(var(--pattern-dot) 1px, transparent 1px)',
+          backgroundImage:
+            'radial-gradient(var(--pattern-dot) 1px, transparent 1px)',
           backgroundSize: '18px 18px',
         }}
       />
     );
+
   if (kind === 'lines')
     return (
       <div
         className="absolute inset-0 opacity-25"
         style={{
-          backgroundImage: 'repeating-linear-gradient(115deg, var(--pattern-line) 0 1px, transparent 1px 14px)',
+          backgroundImage:
+            'repeating-linear-gradient(115deg, var(--pattern-line) 0 1px, transparent 1px 14px)',
         }}
       />
     );
+
   return (
     <div
       className="absolute inset-0 opacity-40"
@@ -109,24 +134,31 @@ function Pattern({kind}: { kind: string }) {
 
 function StatusTag({status}: { status: ProjectStatus }) {
   const {t} = useI18n();
-  const isActive = status === 'active';
+  const config = PROJECT_STATUS_CONFIG[status];
 
   return (
     <span
       className={[
-        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider backdrop-blur-md',
-        isActive
-          ? 'border border-amber-400/40 bg-amber-500/15 text-amber-600 dark:text-amber-300'
-          : 'border border-border-strong bg-surface/80 text-content',
+        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider backdrop-blur-md',
+        config.className,
       ].join(' ')}
     >
-      {isActive && (
-        <span className="relative flex h-1.5 w-1.5">
+      {status === 'active' && (
+        <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-75"/>
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-500"/>
         </span>
       )}
-      {isActive ? t('projects.status.active') : t('projects.status.completed')}
+
+      {status === 'archived' && (
+        <GoArchive
+          size={12}
+          className="shrink-0"
+          aria-hidden="true"
+        />
+      )}
+
+      {t(config.labelKey)}
     </span>
   );
 }
@@ -140,7 +172,9 @@ export function Projects() {
       <div className="mx-auto max-w-6xl px-5">
         <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''}`}>
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-soft">{t('projects.label')}</span>
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent-soft">
+              {t('projects.label')}
+            </span>
             <span className="h-px flex-1 bg-linear-to-r from-border to-transparent"/>
           </div>
 
@@ -149,9 +183,14 @@ export function Projects() {
               className="max-w-2xl text-balance text-3xl font-semibold leading-tight tracking-tight text-content-strong sm:text-4xl md:text-5xl"
             >
               {t('projects.title')}{' '}
-              <span className="font-display italic text-content-muted">{t('projects.titleAccent')}</span>
+              <span className="font-display italic text-content-muted">
+                {t('projects.titleAccent')}
+              </span>
             </h2>
-            <p className="text-sm text-content-faint">{t('projects.subtitle')}</p>
+
+            <p className="text-sm text-content-faint">
+              {t('projects.subtitle')}
+            </p>
           </div>
 
           <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -169,28 +208,39 @@ export function Projects() {
                     />
                   ) : (
                     <>
-                      <div className={`absolute inset-0 bg-linear-to-br ${p.gradient}`}/>
+                      <div
+                        className={`absolute inset-0 bg-linear-to-br ${p.gradient}`}
+                      />
                       <Pattern kind={p.pattern}/>
                     </>
                   )}
+
                   <div
-                    className="absolute inset-0 bg-linear-to-t from-bg-elevated/80 via-transparent to-transparent"/>
+                    className="absolute inset-0 bg-linear-to-t from-bg-elevated/80 via-transparent to-transparent"
+                  />
 
                   <div className="absolute left-5 top-5 flex items-center gap-2">
                     <span
-                      className="rounded-full border border-border-strong bg-surface/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-content backdrop-blur-md">
+                      className="rounded-full border border-border-strong bg-surface/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-content backdrop-blur-md"
+                    >
                       {p.year}
                     </span>
                   </div>
+
                   <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
-                    <h3 className="text-2xl font-semibold tracking-tight text-content-strong">{p.title}</h3>
+                    <h3 className="text-2xl font-semibold tracking-tight text-content-strong">
+                      {p.title}
+                    </h3>
+
                     {p.status && <StatusTag status={p.status}/>}
                   </div>
                 </div>
 
                 {/* Body */}
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-sm leading-relaxed text-content-muted">{t(p.blurbKey)}</p>
+                  <p className="text-sm leading-relaxed text-content-muted">
+                    {t(p.blurbKey)}
+                  </p>
 
                   <div className="mt-5 flex flex-wrap gap-2">
                     {p.tags.map((tag) => (
@@ -215,6 +265,7 @@ export function Projects() {
                         {t('projects.code')}
                       </a>
                     )}
+
                     {p.demo && (
                       <a
                         href={p.demo}
